@@ -1,0 +1,226 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    padding: 50px;
+    font-family: sans-serif;
+    background-color: #FFF8D4;
+    font-size: 1em;
+    display: flex;
+    justify-content: center;
+}
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 90px;
+    border-radius: 20px;
+    background-color: #A3B087;
+    color: #313647;
+    gap: 20px;
+}
+.btn-items {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+.type-btn.active.income {
+    background: #4caf50;
+    color: white;
+    transform: scale(1.05);
+}
+.type-btn.active.expense {
+    background: #f44336;
+    color: white;
+    transform: scale(1.05);
+}
+.btn-items button {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 1.2em;
+    font-weight: bold;
+    cursor: pointer;
+}
+.btn-items .income {
+    background-color: rgb(199, 232, 199);
+    color: green;
+}
+.btn-items .expense {
+    background-color: rgb(210, 162, 162);
+    color: brown;
+}
+.container .amount-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.amount-container input {
+    padding: 15px 10px;
+    border-radius: 10px;
+}
+.amount-container input::placeholder{
+    font-size: 1.2em;
+}
+.amount-container p {
+    font-weight: 700px;
+}
+.container .btn-add {
+    width: 100%;
+    height: 50px;
+    margin-top: 20px;
+    border-radius: 10px;
+    background-color: #313647;
+    color: rgb(140, 229, 140);
+    font-weight: bold;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: 1s ease;
+}
+.btn-add:hover {
+    background-color: #435663;
+}
+.container h2 {
+    width: 100%;
+}
+.total-wrapper {
+    width: 100%;
+    background-color: #FFF8D4;
+    height: 150px;
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 1.2em;
+}
+.total-wrapper span {
+    font-size: 1.4em;
+    font-weight: bold;
+}
+.total-wrapper .total-balance {
+    color: blue;
+}
+.total-wrapper .total-expense {
+    color: red;
+}
+
+.total-wrapper .total-income {
+    color: green;
+}
+
+.total-balance p {
+    margin-top: 10px;
+}
+
+.card-total {
+    display: flex;
+    gap: 10px;
+    width: 600px;
+}
+
+.history-section {
+    width: 100%;
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.history-section h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.history-list {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    list-style: none;
+}
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border: 2px solid #f0f0f0;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    transition: all 0.3s;
+}
+
+.history-item:hover {
+    background: #f9f9f9;
+    border-color: #667eea;
+}
+
+.history-info {
+    flex: 1;
+}
+
+.history-note {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.history-date {
+    font-size: 12px;
+    color: #999;
+}
+
+.history-amount {
+    font-size: 20px;
+    font-weight: bold;
+    margin-right: 15px;
+}
+.history-amount.income {
+    color: #4caf50;
+}
+.history-amount.expense {
+    color: #f44336;
+}
+.delete-btn {
+    padding: 8px 12px;
+    background: #ff5252;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.delete-btn:hover {
+    background: #ff1744;
+}
+.empty-state {
+    text-align: center;
+    padding: 40px;
+    color: #999;
+}
+.icon {
+    width: 24px;
+    height: 24px;
+    display: inline-block;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+.list-items{
+    width: 100%;
+    border: 1px solid gray;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 10px;
+    color: black;
+    font-size: 1.2em;
+    font-weight: bold;
+}

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracking web</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Personal Budget Tracker</h1>
+        <div class="btn-items">
+            <button class="type-btn income active" id="incomeBtn" onclick="App.selectType('income')">Income</button>
+            <button class="type-btn expense" id="expenseBtn" onclick="App.selectType('expense')">Expense</button>
+        </div>
+        <div class="amount-container">
+            <p>Amount</p>
+            <input type="number" id="amount" class="input-number" placeholder="e.g. 50 or -30">
+        </div>
+        <div class="amount-container">
+            <p>Remark / Note</p>
+            <input type="text" id="note" class="input-text" placeholder="e.g. Grocery, Salary, Transport">
+        </div>
+        <button class="btn-add" onclick="App.addEntry()">Add Entry</button>
+        <h2>Current Balance</h2>
+        <div class="card-total">
+            <div class="total-wrapper">
+                <p>Income</p>
+                <span class="total-income" id="totalIncome">00.00$</span>
+            </div>
+            <div class="total-wrapper">
+                <p>Expense</p>
+                <span class="total-expense" id="totalExpense">00.00$</span>
+            </div>
+            <div class="total-wrapper">
+                <p>Balance</p>
+                <span class="total-balance" id="balance">00.00$</span>
+            </div>
+        </div>
+        <h2>History Log</h2>
+        <div​ class="history-section">
+            <ul class="history-list" id="historyList">
+                <li class="empty-state">Add your Transaction.</li>
+            </ul>
+        </div​>
+    </div>
+    <script>
+        const $ = id => document.getElementById(id); //first-class function
+
+        /* Closure */
+        const App = (() => {
+            let entries = [];
+            let type = 'income';
+
+            const selectType = t => {
+                type = t;
+                $('incomeBtn').classList.toggle('active', t === 'income');
+                $('expenseBtn').classList.toggle('active', t === 'expense');
+            };
+
+            const addEntry = () => {
+                const amount = +$('amount').value;
+                const note = $('note').value || 'No note';
+
+                if (amount <= 0) return alert('Invalid amount');
+                entries = [{
+                    id: Date.now(),
+                    amount,
+                    note,
+                    type,
+                    date: new Date().toLocaleString()
+                }, ...entries]; // spread
+
+                $('amount').value = $('note').value = '';
+                render();
+            };
+
+            const deleteEntry = id => {
+                entries = entries.filter(e => e.id !== id);
+                render();
+            };
+
+            const total = t =>
+                entries.filter(e => e.type === t)
+                    .reduce((s, e) => s + e.amount, 0); // HOF
+
+            const render = () => {
+                const income = total('income');
+                const expense = total('expense');
+                const balance = income - expense;
+
+                $('totalIncome').textContent = `$${income.toFixed(2)}`;
+                $('totalExpense').textContent = `$${expense.toFixed(2)}`;
+                $('balance').textContent = `$${balance.toFixed(2)}`;
+                $('balance').className = balance >= 0 ? 'result-value balance' : 'result-value negative';
+
+                $('historyList').innerHTML = entries.length
+                    ? entries.map(e => `
+                <li class="list-items">
+                    ${e.type === 'income' ? '+' : '-'}$${e.amount}
+                    (${e.note})
+                    <button class="delete-btn" onclick="App.deleteEntry(${e.id})">Delete</button>
+                </li>
+            `).join('')
+                    : '<li>No entries yet</li>';
+            };
+
+            return { selectType, addEntry, deleteEntry };
+        })();
+    </script>
+</body>
+</html>
